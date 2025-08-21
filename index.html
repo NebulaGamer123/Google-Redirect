@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Download & Redirect</title>
+  <style>
+    body{
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      display:flex;
+      min-height:100vh;
+      align-items:center;
+      justify-content:center;
+      background:#f6f8fa;
+      margin:0;
+    }
+    .card{
+      background:white;
+      padding:32px;
+      border-radius:12px;
+      box-shadow:0 6px 24px rgba(0,0,0,0.08);
+      text-align:center;
+      max-width:420px;
+    }
+    h1{ margin:0 0 8px; font-size:20px; }
+    p{ margin:0 0 18px; color:#444; }
+    button{
+      background:#1a73e8;
+      color:white;
+      border:0;
+      padding:12px 18px;
+      border-radius:8px;
+      font-size:16px;
+      cursor:pointer;
+    }
+    button:active{ transform:translateY(1px); }
+    small{ display:block; margin-top:10px; color:#666; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Hello!</h1>
+    <p>Click the download button, and after, you will be redirected to Google!</p>
+    <button id="downloadBtn">Download</button>
+    <small id="status"></small>
+  </div>
+
+  <script>
+    const btn = document.getElementById('downloadBtn');
+    const status = document.getElementById('status');
+
+    btn.addEventListener('click', () => {
+      // Create the file content (you can change this)
+      const content = "U DOWNLOADED ME!!";
+      // Make a blob and object URL
+      const blob = new Blob([content], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+
+      // Create a temporary anchor element to trigger the download
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'you-downloaded-me.txt'; // filename users will get
+      // Append to DOM, click, then remove
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+
+      // Release memory
+      URL.revokeObjectURL(url);
+
+      // optional status message
+      status.textContent = 'Download started — redirecting...';
+
+      // Redirect to Google after a short delay to ensure download starts.
+      // 500ms usually works; if you see issues, increase to 1000ms.
+      setTimeout(() => {
+        window.location.href = 'https://www.google.com';
+      }, 500);
+    });
+  </script>
+</body>
+</html>
